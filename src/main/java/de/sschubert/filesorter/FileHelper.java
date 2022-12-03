@@ -18,6 +18,11 @@ public class FileHelper {
 	
 	public static boolean isImage(File file) throws IOException {
 		String mimetype = Files.probeContentType(file.toPath());
+		
+		if(mimetype == null) {
+			return false;
+		}
+		
 		return mimetype.startsWith("image");
 	}
 	
